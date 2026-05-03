@@ -1,0 +1,40 @@
+# Mini Ansible — пример playbook с реальным SSH
+# Чтобы использовать:
+#   1. Укажите host, username, password (или key_path)
+#   2. Снимите галочку Mock в GUI
+#   3. Нажмите "Запустить"
+
+name: setup_web_server
+
+connection:
+  host: 192.168.1.100      # IP или домен вашего сервера
+  port: 22
+  username: ubuntu
+  # password: your_password  # раскомментируйте, если нет ключа
+  key_path: ~/.ssh/id_rsa   # путь к приватному SSH-ключу
+  timeout: 15
+
+tasks:
+  - type: say
+    message: "Начинаем настройку веб-сервера Ubuntu 22.04"
+
+  - type: run
+    command: "apt-get update"
+
+  - type: sudo
+    command: "apt-get install -y nginx python3 git"
+
+  - type: say
+    message: "Пакеты установлены, настраиваем Nginx"
+
+  - type: sudo
+    command: "systemctl enable nginx"
+
+  - type: sudo
+    command: "systemctl start nginx"
+
+  - type: run
+    command: "systemctl status nginx"
+
+  - type: say
+    message: "Сервер готов к работе"
